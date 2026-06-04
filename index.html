@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life Dashboard 40s</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Life Dashboard</p>
+          <h1>40代会社員の人生ダッシュボード</h1>
+          <p class="lead">資産、やりたいこと、note、家計、人生目標をひとつの画面で管理できます。</p>
+        </div>
+        <div class="top-actions">
+          <label class="theme-toggle" title="ダークモード切り替え">
+            <input id="themeToggle" type="checkbox" />
+            <span>Dark</span>
+          </label>
+          <button class="ghost-button" id="resetDemoButton" type="button">初期データに戻す</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="概要">
+        <article class="summary-card">
+          <span>現在資産</span>
+          <strong id="summaryCurrentAssets">0円</strong>
+        </article>
+        <article class="summary-card">
+          <span>目標達成年齢</span>
+          <strong id="summaryTargetAge">未達</strong>
+        </article>
+        <article class="summary-card">
+          <span>バケット達成率</span>
+          <strong id="summaryBucketRate">0%</strong>
+        </article>
+        <article class="summary-card">
+          <span>note記事数</span>
+          <strong id="summaryNoteCount">0本</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel wealth-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Asset Building</p>
+              <h2>資産形成管理</h2>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label>
+              現在年齢
+              <input id="ageInput" type="number" min="20" max="80" step="1" />
+            </label>
+            <label>
+              現在資産
+              <input id="currentAssetsInput" type="number" min="0" step="10000" />
+            </label>
+            <label>
+              毎月積立額
+              <input id="monthlyInvestInput" type="number" min="0" step="1000" />
+            </label>
+            <label>
+              年利
+              <input id="annualRateInput" type="number" min="0" step="0.1" />
+            </label>
+            <label>
+              目標資産額
+              <input id="targetAssetsInput" type="number" min="0" step="10000" />
+            </label>
+          </div>
+          <div class="metric-row">
+            <div>
+              <span>30年後の予想資産</span>
+              <strong id="wealthFutureValue">0円</strong>
+            </div>
+            <div>
+              <span>目標達成予想年齢</span>
+              <strong id="targetAgeValue">未達</strong>
+            </div>
+          </div>
+          <div class="chart-wrap large">
+            <canvas id="wealthChart" aria-label="資産推移グラフ" role="img"></canvas>
+          </div>
+          <div class="chart-legend" aria-label="資産グラフ凡例">
+            <span><i class="swatch asset"></i>予想資産</span>
+            <span><i class="swatch principal"></i>積立元本</span>
+          </div>
+        </article>
+
+        <article class="panel goals-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Milestones</p>
+              <h2>人生の目標管理</h2>
+            </div>
+            <button class="icon-button" id="addGoalButton" type="button" title="目標を追加">+</button>
+          </div>
+          <form class="inline-form" id="goalForm">
+            <input id="goalAgeInput" type="number" min="1" max="100" placeholder="年齢" />
+            <input id="goalAmountInput" type="number" min="0" step="10000" placeholder="金額" />
+            <button type="submit">登録</button>
+          </form>
+          <div class="goal-list" id="goalList"></div>
+        </article>
+
+        <article class="panel bucket-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Bucket List</p>
+              <h2>バケットリスト管理</h2>
+            </div>
+            <div class="progress-pill"><span id="bucketProgressText">0%</span></div>
+          </div>
+          <div class="progress-track" aria-label="達成率">
+            <span id="bucketProgressBar"></span>
+          </div>
+          <form class="bucket-form" id="bucketForm">
+            <input id="bucketTitleInput" type="text" placeholder="やりたいこと" maxlength="40" />
+            <select id="bucketCategoryInput">
+              <option>旅行</option>
+              <option>趣味</option>
+              <option>人間関係</option>
+              <option>健康</option>
+              <option>お金</option>
+            </select>
+            <button type="submit">追加</button>
+          </form>
+          <div class="filter-row" id="bucketFilters"></div>
+          <div class="bucket-list" id="bucketList"></div>
+        </article>
+
+        <article class="panel note-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">note</p>
+              <h2>note管理</h2>
+            </div>
+            <span class="count-badge" id="noteCountBadge">0本</span>
+          </div>
+          <div class="note-generator">
+            <label>
+              テーマ
+              <input id="noteThemeInput" type="text" placeholder="例: 40代の資産形成" />
+            </label>
+            <button id="generateTitleButton" type="button">タイトル案を作る</button>
+          </div>
+          <div class="title-suggestions" id="titleSuggestions"></div>
+          <form class="note-form" id="noteForm">
+            <input id="noteTitleInput" type="text" placeholder="記事タイトル" />
+            <input id="noteDateInput" type="date" />
+            <button type="submit">保存</button>
+          </form>
+          <div class="note-list" id="noteList"></div>
+        </article>
+
+        <article class="panel budget-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Monthly Budget</p>
+              <h2>家計簿</h2>
+            </div>
+          </div>
+          <form class="budget-form" id="budgetForm">
+            <input id="budgetMonthInput" type="month" />
+            <input id="incomeInput" type="number" min="0" step="1000" placeholder="収入" />
+            <input id="expenseInput" type="number" min="0" step="1000" placeholder="支出" />
+            <button type="submit">記録</button>
+          </form>
+          <div class="metric-row compact">
+            <div>
+              <span>今月収支</span>
+              <strong id="currentBalanceValue">0円</strong>
+            </div>
+            <div>
+              <span>平均貯蓄率</span>
+              <strong id="savingRateValue">0%</strong>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="budgetChart" aria-label="月別収支グラフ" role="img"></canvas>
+          </div>
+          <div class="chart-legend" aria-label="家計簿グラフ凡例">
+            <span><i class="swatch income"></i>収入</span>
+            <span><i class="swatch expense"></i>支出</span>
+          </div>
+          <div class="budget-list" id="budgetList"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "life-dashboard-40s",
+  "version": "1.0.0",
+  "private": true,
+  "description": "40代会社員向けの人生ダッシュボードアプリ",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "dashboard",
+    "life-planning",
+    "personal-finance",
+    "bucket-list",
+    "static-site"
+  ],
+  "license": "UNLICENSED"
+}
